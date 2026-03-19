@@ -1,0 +1,21 @@
+package com.lab.tareas.controller; // <--- DEBE SER CONTROLLER
+
+import com.lab.tareas.model.Tarea;
+import com.lab.tareas.repository.TareaRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/tareas")
+@CrossOrigin(origins = "http://localhost:5173") // <-- Permite que tu React hable con Java
+public class TareaController {
+    @Autowired
+    private TareaRepository tareaRepository;
+
+    @GetMapping
+    public List<Tarea> listar() { return tareaRepository.findAll(); }
+
+    @PostMapping
+    public Tarea crear(@RequestBody Tarea t) { return tareaRepository.save(t); }
+}

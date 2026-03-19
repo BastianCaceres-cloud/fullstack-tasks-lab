@@ -1,0 +1,17 @@
+version: '2.29' # Versión del motor de Compose
+
+services: # Aquí definimos nuestros contenedores
+  db-tareas: # Nombre interno del servicio
+    image: postgres:15-alpine # Imagen oficial. "Alpine" significa que es una versión ultra-ligera (aprox. 5mb)
+    container_name: postgres_lab # Nombre del contenedor al correr
+    environment: # Variables de entorno (Configuraciones)
+      - POSTGRES_DB=tareas_db
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password123
+    ports:
+      - "5432:5432" # Mapeo de puertos (Host:Contenedor)
+    volumes:
+      - db_data:/var/lib/postgresql/data # Persistencia de datos
+
+volumes:
+  db_data: # Creamos un volumen para que los datos no se borren al apagar el PC
