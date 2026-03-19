@@ -25,6 +25,12 @@ function App() {
     obtenerTareas() // Refrescar la lista
   }
 
+  // 3. Eliminar tarea (opcional, si quieres probar el DELETE)
+  const eliminarTarea = async (id) => {
+    await fetch(`http://localhost:8080/api/tareas/${id}`, { method: 'DELETE' })
+    obtenerTareas() // Refrescar la lista
+  }
+
   return (
     <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
       <h1>Lista de Tareas (Fullstack Lab)</h1>
@@ -40,7 +46,7 @@ function App() {
 
       <ul>
         {tareas.map(t => (
-          <li key={t.id}>{t.titulo} {t.completada ? "✅" : "⏳"}</li>
+          <li key={t.id}>{t.titulo} {t.completada ? "✅" : "⏳"} <button onClick={() => eliminarTarea(t.id)}>Eliminar</button></li>
         ))}
       </ul>
     </div>
