@@ -1,4 +1,4 @@
-version: '2.29' # Versión del motor de Compose
+
 
 services: # Aquí definimos nuestros contenedores
   db-tareas: # Nombre interno del servicio

@@ -18,4 +18,9 @@ public class TareaController {
 
     @PostMapping
     public Tarea crear(@RequestBody Tarea t) { return tareaRepository.save(t); }
+
+    @DeleteMapping("/{id}")
+    public void eliminar(@PathVariable Long id) {
+    tareaRepository.deleteById(id);
+}
 }
