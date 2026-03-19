@@ -31,6 +31,16 @@ function App() {
     obtenerTareas() // Refrescar la lista
   }
 
+  // 4. Actualización de tarea (opcional, si quieres probar el PUT)
+  const alternarTarea = async (id, completada) => {
+    await fetch(`http://localhost:8080/api/tareas/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ completada })
+    })
+    obtenerTareas() // Refrescar la lista
+  }
+
   return (
     <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
       <h1>Lista de Tareas (Fullstack Lab)</h1>
@@ -46,7 +56,19 @@ function App() {
 
       <ul>
         {tareas.map(t => (
-          <li key={t.id}>{t.titulo} {t.completada ? "✅" : "⏳"} <button onClick={() => eliminarTarea(t.id)}>Eliminar</button></li>
+          <li key={t.id} style={{ marginBottom: '10px' }}>
+  <span 
+    onClick={() => alternarTarea(t.id)} 
+    style={{ cursor: 'pointer', textDecoration: t.completada ? 'line-through' : 'none' }}
+  >
+    {t.titulo} {t.completada ? "✅" : "⏳"}
+  </span>
+  <button onClick={() => eliminarTarea(t.id)} style={{ marginLeft: '10px', color: 'red' }}>
+    Eliminar
+  </button>
+</li>
+          
+          
         ))}
       </ul>
     </div>

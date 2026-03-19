@@ -21,6 +21,13 @@ public class TareaController {
 
     @DeleteMapping("/{id}")
     public void eliminar(@PathVariable Long id) {
-    tareaRepository.deleteById(id);
-}
+        tareaRepository.deleteById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Tarea actualizar(@PathVariable Long id) {
+        Tarea tarea = tareaRepository.findById(id).orElseThrow();
+        tarea.setCompletada(!tarea.isCompletada()); // Invierte el estado actual
+        return tareaRepository.save(tarea);
+    }
 }
